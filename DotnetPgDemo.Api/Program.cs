@@ -1,22 +1,17 @@
+/*No estaba en el codigo original se agrega porque asi esta en ejemplo*/
+using DotnetPgDemo.Api.Models;
+using Microsoft.EntityFrameworkCore;
+/**/
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+// registring our AppDbContext in the DI container
+// It is registered as a scoped lifetime
+string connectionString = builder.Configuration.GetConnectionString("Default") ?? throw new InvalidOperationException("Connection string with name 'Default' does not exists");
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
 
 app.MapControllers();
 

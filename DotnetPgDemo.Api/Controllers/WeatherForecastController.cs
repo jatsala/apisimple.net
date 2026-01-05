@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace DotnetPgDemo.Api.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("[controller]")]  // http://localhost:5153/weatherforecast
 public class WeatherForecastController : ControllerBase
 {
     private static readonly string[] Summaries =
